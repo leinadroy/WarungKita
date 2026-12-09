@@ -1,0 +1,36 @@
+DirectoryIndex index.php
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  # Untuk file statis (assets); halaman & API memasang header sendiri dari PHP
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Teruskan header Authorization ke PHP (sering hilang di CGI/FastCGI)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Lindungi file konfigurasi & database
+  RewriteRule ^api/config\.php$ - [F,L]
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^router\.php$ - [F,L]
+
+  # API -> api/index.php
+  RewriteRule ^api/index\.php$ - [L]
+  RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+
+  # Halaman aplikasi (/produk, /jual, /riwayat, ...) -> index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|zip)$">
+  Require all denied
+</FilesMatch>

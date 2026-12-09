@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+server/.env
+server/test-account.local.txt
+pasarcatat-hosting.zip
+.build-php/
+app-tanpa-nodejs/api/config.php
+pasarcatat-php.zip
+.claude/
+*.log

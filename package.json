@@ -1,0 +1,17 @@
+{
+  "name": "pasarcatat-local",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PasarCatat versi lokal (React + Express + MySQL)",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && npm run db:init",
+    "db:init": "node server/db.js",
+    "dev": "concurrently -n api,web -c yellow,cyan \"node --watch server/index.js\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "node server/index.js",
+    "build:php": "node scripts/build-php.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
